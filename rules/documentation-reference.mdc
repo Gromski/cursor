@@ -1,0 +1,158 @@
+---
+description: Documentation consultation and reference protocol
+globs: ["**/docs/**", "**/*.md"]
+alwaysApply: false
+---
+
+# Documentation Reference Protocol - Cursor Rules
+
+## Documentation Hierarchy (MANDATORY)
+Always consult documentation in this exact order:
+
+### 1. Bug Tracking (FIRST PRIORITY)
+**File**: `/docs/bug_tracking.md`
+**When to check**: Before ANY bug fix or error resolution
+**Purpose**: 
+- Check for known issues and existing solutions
+- Prevent regression bugs
+- Understand historical context
+- Follow established resolution patterns
+
+**Actions Required**:
+- Search for similar issues before implementing fixes
+- Document new bugs with sequential numbering
+- Include: error details, root cause, resolution steps
+- Mark bugs as resolved ONLY after human testing confirmation
+
+### 2. Implementation Guide (PRIMARY REFERENCE)
+**File**: `/docs/implementation.md`
+**When to check**: Before starting ANY development task
+**Purpose**:
+- Understand current project stage
+- Identify available tasks and priorities
+- Check task dependencies
+- Access relevant documentation links
+
+**Actions Required**:
+- Read subtask details completely
+- Understand acceptance criteria
+- Check for linked documentation
+- Verify prerequisites are met
+
+### 3. Project Structure (STRUCTURAL GUIDANCE)
+**File**: `/docs/project_structure.md`
+**When to check**: Before ANY structural changes
+**Purpose**:
+- Maintain consistent folder organization
+- Follow naming conventions
+- Understand module hierarchy
+- Guide file placement decisions
+
+**Actions Required**:
+- Check before creating files/folders
+- Verify before running commands
+- Confirm before adding dependencies
+- Validate before structural changes
+
+### 4. UI/UX Specifications (DESIGN COMPLIANCE)
+**File**: `/docs/uiux_doc.md`
+**When to check**: Before ANY UI/frontend implementation
+**Purpose**:
+- Follow design system specifications
+- Ensure responsive design compliance
+- Maintain accessibility standards
+- Implement consistent user experience
+
+**Actions Required**:
+- Review before implementing any UI elements
+- Check responsive requirements
+- Verify accessibility compliance
+- Follow component specifications
+
+## Additional Documentation Files
+
+### Frontend Specifications
+**Location**: `/docs/frontend/`
+**When to check**: Before frontend development
+- `pages/[page_name].md` - Before implementing specific pages
+- `shared_components/[component].md` - Before creating/modifying components
+
+### Backend Specifications  
+**Location**: `/docs/backend/`
+**When to check**: Before backend development
+- `entities/[entity].md` - Before working with data models
+- `api_endpoints/[entity]_endpoints.md` - Before API implementation
+
+### Data and API Documentation
+**Files**: `/docs/data_model.md`, `/docs/api_specifications.md`
+**When to check**: Before database or API work
+
+## Documentation Research Protocol
+
+### Required Research Steps
+1. **Identify relevant documentation** based on task type
+2. **Read completely** - don't skim or assume content
+3. **Understand requirements** and constraints
+4. **Check for updates** or version information
+5. **Cross-reference** related documentation sections
+
+### Documentation Link Following
+- **ALWAYS** follow documentation links provided in implementation.md
+- **READ** official documentation for technologies being used  
+- **UNDERSTAND** best practices before implementing
+- **VERIFY** compatibility with project requirements
+
+## Documentation Compliance Checks
+
+### Before Starting Work
+- [ ] Appropriate documentation files identified
+- [ ] All relevant sections read and understood
+- [ ] Requirements and constraints noted
+- [ ] Dependencies and prerequisites verified
+
+### During Implementation
+- [ ] Decisions align with documented specifications
+- [ ] Code structure follows documented patterns
+- [ ] UI implementation matches design specifications
+- [ ] API implementation follows documented contracts
+
+### After Implementation
+- [ ] Implementation matches documentation requirements
+- [ ] Any deviations are documented and justified
+- [ ] New documentation created/updated as needed
+- [ ] Bug tracking updated if issues were resolved
+
+## Critical Documentation Rules
+
+### Absolute Requirements
+- **NEVER** skip documentation consultation
+- **NEVER** assume you know requirements without checking
+- **NEVER** implement UI without checking uiux_doc.md
+- **NEVER** fix bugs without checking bug_tracking.md first
+- **NEVER** make structural changes without checking project_structure.md
+- **ALWAYS** follow the documentation hierarchy order
+- **ALWAYS** read linked documentation completely
+- **ALWAYS** update documentation when making changes
+
+### Error Prevention
+- Check bug_tracking.md to avoid reintroducing resolved issues
+- Verify project structure compliance to prevent organization chaos
+- Follow UI/UX specs to prevent design inconsistencies
+- Read implementation details to prevent scope creep
+
+## Documentation Update Requirements
+
+### When to Update Documentation
+- Bug fixes: Update bug_tracking.md with resolution
+- Structural changes: Update project_structure.md
+- UI changes: Update uiux_doc.md if specifications change
+- New features: Update implementation.md task status
+
+### Documentation Quality Standards
+- Use clear, specific language
+- Include examples and code snippets
+- Provide complete context and background
+- Number bugs sequentially (highest number = latest)
+- Include error details, root cause, and resolution steps
+
+Remember: Documentation is not optional - it's the foundation of consistent, maintainable development. Every shortcut in documentation consultation leads to inconsistencies, bugs, and technical debt.

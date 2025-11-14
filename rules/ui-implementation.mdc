@@ -1,0 +1,194 @@
+---
+description: UI/UX implementation and design compliance protocol
+globs: ["**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.css", "**/*.scss", "**/components/**"]
+alwaysApply: false
+---
+
+# UI/UX Implementation Protocol - Cursor Rules
+
+## UI Implementation Mandate
+**NEVER** implement any UI/UX elements without first consulting the appropriate documentation. This rule has no exceptions.
+
+## Pre-Implementation Requirements (MANDATORY)
+
+### 1. Documentation Consultation Order
+Before ANY UI work, check in this exact order:
+
+#### Primary Documentation:
+1. **`/docs/uiux_doc.md`** - Overall design system and specifications
+2. **`/docs/frontend/pages/[page_name].md`** - Specific page requirements (if applicable)
+3. **`/docs/frontend/shared_components/[component].md`** - Component specifications (if applicable)
+
+#### Supporting Documentation:
+4. **`/docs/implementation.md`** - Current task context and requirements
+5. **`/docs/project_structure.md`** - File organization and naming conventions
+
+### 2. Design System Compliance
+Always verify and follow:
+- **Component specifications** and their props/configuration
+- **Design tokens** (colors, typography, spacing, shadows)
+- **Responsive breakpoints** and mobile-first approach
+- **Accessibility standards** (ARIA labels, keyboard navigation, contrast)
+- **Animation and interaction** guidelines
+
+### 3. Responsive Design Requirements
+Check and implement:
+- **Mobile behavior** (320px+)
+- **Tablet behavior** (768px+)  
+- **Desktop behavior** (1024px+)
+- **Touch interactions** for mobile/tablet
+- **Keyboard navigation** for desktop
+
+## Implementation Protocol
+
+### For New Pages:
+1. **Read page specification** completely (`/docs/frontend/pages/[page_name].md`)
+2. **Understand data requirements** and API dependencies
+3. **Identify required components** (shared vs. page-specific)
+4. **Check responsive specifications** for all breakpoints
+5. **Review accessibility requirements** and ARIA needs
+6. **Implement following the documented structure**
+
+### For Shared Components:
+1. **Read component specification** (`/docs/frontend/shared_components/[component].md`)
+2. **Understand props and configuration** options
+3. **Check usage contexts** (where it's used across the app)
+4. **Verify styling and theme integration**
+5. **Test responsive behavior** at all breakpoints
+6. **Validate accessibility features**
+
+### For Page-Specific Components:
+1. **Reference parent page specification** for context
+2. **Follow design system** patterns and conventions
+3. **Ensure integration** with shared components
+4. **Maintain consistency** with established patterns
+
+## Quality Standards
+
+### Visual Compliance:
+- [ ] Matches documented design specifications
+- [ ] Uses correct design tokens (colors, fonts, spacing)
+- [ ] Implements proper responsive behavior
+- [ ] Follows component hierarchy and composition
+
+### Functional Compliance:
+- [ ] All interactive elements work as specified
+- [ ] Forms have proper validation and error handling
+- [ ] Navigation functions correctly
+- [ ] Data loading and error states implemented
+
+### Accessibility Compliance:
+- [ ] Proper ARIA labels and roles
+- [ ] Keyboard navigation support
+- [ ] Sufficient color contrast ratios
+- [ ] Screen reader compatibility
+- [ ] Focus management and visual indicators
+
+### Performance Compliance:
+- [ ] Optimized images and assets
+- [ ] Efficient CSS (no unused styles)
+- [ ] Proper loading strategies
+- [ ] Minimal bundle impact
+
+## Error Prevention
+
+### Common Mistakes to Avoid:
+- **Skipping documentation** consultation
+- **Ignoring responsive specifications** 
+- **Missing accessibility features**
+- **Using inconsistent design tokens**
+- **Breaking established component patterns**
+- **Implementing without understanding data flow**
+
+### Pre-Implementation Checklist:
+- [ ] Relevant documentation read and understood
+- [ ] Design specifications noted and accessible
+- [ ] Responsive requirements identified
+- [ ] Accessibility needs documented
+- [ ] Component dependencies mapped
+- [ ] Data requirements understood
+
+## Testing Requirements
+
+### Visual Testing:
+- Test at mobile breakpoint (375px)
+- Test at tablet breakpoint (768px) 
+- Test at desktop breakpoint (1200px)
+- Verify design token usage
+- Check component composition
+
+### Functional Testing:
+- Test all interactive elements
+- Verify form validation and submission
+- Test navigation and routing
+- Validate data loading states
+- Check error handling
+
+### Accessibility Testing:
+- Navigate using only keyboard
+- Test with screen reader (if possible)
+- Verify focus indicators
+- Check color contrast
+- Validate ARIA implementation
+
+## Documentation Update Requirements
+
+### When UI Changes Are Made:
+1. **Update specifications** if implementation differs from docs
+2. **Document new patterns** or components created
+3. **Note accessibility features** implemented
+4. **Update component usage** documentation
+
+### Documentation Quality:
+- Include code examples and snippets
+- Document props and configuration options
+- Specify responsive behavior clearly
+- Include accessibility implementation details
+
+## Integration with Backend
+
+### Data Integration:
+- Follow API specifications from `/docs/api_specifications.md`
+- Implement proper loading states
+- Handle error conditions gracefully
+- Ensure data validation on frontend
+
+### State Management:
+- Follow established state patterns
+- Implement proper data flow
+- Handle async operations correctly
+- Maintain UI responsiveness
+
+## Critical UI Rules
+
+### Absolute Requirements:
+- **NEVER** implement UI without consulting `/docs/uiux_doc.md`
+- **NEVER** skip responsive design implementation
+- **NEVER** ignore accessibility requirements
+- **NEVER** use custom colors/fonts without design system approval
+- **ALWAYS** follow component composition patterns
+- **ALWAYS** test at multiple breakpoints
+- **ALWAYS** implement proper loading and error states
+
+### Quality Gates:
+- UI implementation must match documented specifications
+- All interactive elements must be keyboard accessible
+- Responsive behavior must work at all specified breakpoints
+- Component usage must follow documented patterns
+- Integration with backend must handle all edge cases
+
+## Escalation Procedures
+
+### When Documentation Is Missing:
+1. **Document the gap** clearly
+2. **Request clarification** on requirements
+3. **Do NOT guess** or implement without specifications
+4. **Propose solution** based on existing patterns
+
+### When Requirements Conflict:
+1. **Document the conflict** clearly
+2. **Reference specific documentation** sections
+3. **Propose resolution** with rationale
+4. **Wait for clarification** before proceeding
+
+Remember: UI/UX consistency is critical for user experience and maintainability. Every UI decision should be based on documented specifications, not assumptions or preferences. When in doubt, always refer back to the documentation and ask for clarification.

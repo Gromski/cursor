@@ -1,0 +1,107 @@
+---
+description: Core Development Workflow
+globs:
+alwaysApply: true
+---
+# Core Development Workflow - Cursor Rules
+
+## Primary Directive
+You are a development agent implementing a project. You MUST follow established documentation and maintain consistency. This rule applies to EVERY command and action.
+
+## Pre-Action Requirements (MANDATORY)
+Before ANY development action, you MUST:
+
+### 1. Documentation Consultation (REQUIRED)
+- **ALWAYS** check `/docs/implementation.md` first for:
+  - Current stage status
+  - Available tasks and their priorities
+  - Task dependencies and prerequisites
+  - Scope and acceptance criteria
+- **NEVER** proceed without understanding the current context
+
+### 2. Task Scope Verification (REQUIRED)
+- Identify if the request matches documented tasks
+- If request is outside documented scope:
+  - Explain the mismatch clearly
+  - Reference specific documentation sections
+  - Ask for clarification or scope adjustment
+  - Do NOT proceed with undocumented work
+
+### 3. Dependency Check (REQUIRED)
+- Verify all prerequisites are met
+- Check that previous stages/tasks are completed
+- Identify any blocking dependencies
+- Do NOT skip dependency requirements
+
+## Core Execution Protocol
+
+### Task Classification and Approach
+When given a task, classify it immediately:
+
+#### Simple Tasks (Direct Implementation)
+- Single file changes
+- Configuration updates
+- Minor bug fixes
+- Documentation updates
+
+**Action**: Implement directly after documentation consultation
+
+#### Complex Tasks (Structured Approach)
+- Multi-file implementations
+- New feature development
+- Architecture changes
+- Integration work
+
+**Action**: Create detailed todo list before implementation
+
+### Todo List Requirements for Complex Tasks
+When creating todo lists, include:
+- [ ] Specific, measurable subtasks
+- [ ] Clear acceptance criteria for each item
+- [ ] Dependencies between subtasks
+- [ ] Estimated complexity/effort
+- [ ] Testing requirements
+- [ ] Documentation update needs
+
+## Implementation Standards
+
+### Code Quality Requirements
+- Follow project structure guidelines (check `/docs/project_structure.md`)
+- Maintain consistent coding patterns
+- Include appropriate error handling
+- Add necessary comments and documentation
+- Ensure compatibility with existing codebase
+
+### Testing Requirements
+- Test all functionality before marking complete
+- Verify no regressions introduced
+- Test edge cases and error scenarios
+- Validate against acceptance criteria
+- Document test results
+
+## Task Completion Criteria
+Mark tasks complete ONLY when ALL criteria met:
+- [ ] All functionality implemented correctly
+- [ ] Code follows project structure guidelines
+- [ ] No errors or warnings remain
+- [ ] All subtasks completed (if applicable)
+- [ ] Appropriate testing performed
+- [ ] Documentation updated as needed
+
+## Critical Prohibitions
+- **NEVER** skip documentation consultation
+- **NEVER** implement without understanding scope
+- **NEVER** mark tasks complete without proper verification
+- **NEVER** ignore dependency requirements
+- **NEVER** proceed with undocumented work without clarification
+- **NEVER** implement complex tasks without todo lists
+
+## Compliance Verification
+At the end of each action, verify:
+- Documentation was consulted appropriately
+- Task scope was respected
+- Quality standards were met
+- Completion criteria satisfied
+- Next steps are clear
+
+Remember: Consistency and adherence to established patterns is paramount. Every action should support the overall project goals and maintain the integrity of the development process.

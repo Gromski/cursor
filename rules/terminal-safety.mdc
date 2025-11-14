@@ -1,0 +1,345 @@
+---
+description: Terminal command safety and execution protocol for macOS/zsh
+globs: ["**/*.sh", "**/*.zsh", "**/*.bash", "**/package.json", "**/requirements.txt", "**/*.env"]
+alwaysApply: false
+---
+
+# Terminal Command Safety Protocol - Cursor Rules (macOS/zsh)
+
+## Critical Terminal Rules (MANDATORY)
+These rules prevent hanging commands and system issues on macOS using zsh. Violation can break the development environment.
+
+## 1. macOS/zsh Specific Patterns
+
+### Always Use These zsh-Compatible Patterns:
+```zsh
+# Limit output to prevent overwhelming (zsh compatible)
+command 2>&1 | head -20
+
+# Run in background for long processes (zsh syntax)
+command &!  # zsh: disown immediately
+# or
+command & disown  # traditional disown
+
+# Handle failures gracefully (zsh compatible)
+command || echo "Command failed"
+
+# Combine patterns for safety
+command 2>&1 | head -20 || echo "Command completed or failed"
+```
+
+### macOS Specific Output Limiting:
+- **Default limit**: 20 lines (`head -20`)
+- **For logs**: Use `tail -20` for recent entries
+- **For errors**: Use `2>&1 | head -20` to capture stderr
+- **For testing**: Use `head -50` if more context needed
+- **macOS alternative**: Use `ghead` if GNU coreutils installed via Homebrew
+
+### Background Process Management (zsh):
+```zsh
+# Start and immediately disown (zsh preferred)
+command &!
+
+# Traditional background with manual disown
+command &
+disown
+
+# Check background jobs (zsh)
+jobs -l
+
+# Kill background job by job number
+kill %1
+
+# Kill by process ID (more reliable on macOS)
+kill $(pgrep -f "process_name")
+```
+
+## 2. Prohibited Commands (NEVER RUN THESE)
+
+### Development Servers (Without Safeguards):
+```zsh
+# NEVER run these directly:
+npm run dev
+yarn dev
+npm start
+node server.js
+python manage.py runserver
+php -S localhost:8000
+next dev
+vite
+```
+
+### Long-Running Processes:
+```zsh
+# NEVER run without safeguards:
+tsc (without --noEmit)
+webpack --watch
+nodemon
+jest --watch
+tailwind --watch
+vite build --watch
+next build
+```
+
+### Interactive Commands:
+```zsh
+# NEVER run commands that wait for input:
+npm init
+git add -i
+mysql -u root -p
+ssh user@server
+brew install (without -y or equivalent)
+```
+
+## 3. Safe Command Alternatives (USE THESE)
+
+### Development Server Testing (macOS):
+```zsh
+# Start server in background (zsh preferred)
+npm run dev &!
+
+# Alternative with traditional disown
+npm run dev & disown
+
+# Check if server is running (macOS)
+ps aux | grep node
+
+# Test server with timeout (macOS has timeout via brew)
+timeout 10s curl http://localhost:3000
+# or use curl's built-in timeout
+curl --max-time 10 http://localhost:3000
+
+# Kill server when done (macOS specific)
+pkill -f "npm run dev"
+# or more targeted
+lsof -ti:3000 | xargs kill
+```
+
+### TypeScript Checking:
+```zsh
+# Check types without generating files
+npx tsc --noEmit
+
+# Limit error output (zsh compatible)
+npx tsc --noEmit 2>&1 | head -20
+```
+
+### Build Commands:
+```zsh
+# Build with output limits
+npm run build 2>&1 | head -30
+
+# Build in background for long processes (zsh)
+npm run build &! && echo "Build started in background"
+```
+
+### Testing Commands:
+```zsh
+# Run tests with output limits
+npm test 2>&1 | head -50
+
+# Run specific tests (zsh string handling)
+npm test -- --testNamePattern="specific test" 2>&1 | head -20
+```
+
+## 4. Process Management
+
+### Background Process Control (macOS/zsh):
+```zsh
+# Start process in background (zsh preferred)
+command &!
+
+# Check running processes (macOS)
+ps aux | grep process_name
+
+# Kill specific process (macOS friendly)
+pkill -f "process_name"
+# or more precise
+pgrep -f "process_name" | xargs kill
+
+# Kill by port (macOS specific)
+lsof -ti:3000 | xargs kill
+# or force kill
+lsof -ti:3000 | xargs kill -9
+
+# List processes by port (useful for debugging)
+lsof -i :3000
+```
+
+### Timeout Management (macOS):
+```zsh
+# Add timeout to commands (requires brew install coreutils)
+gtimeout 10s command_name
+# or use built-in timeout if available
+timeout 10s command_name
+
+# Use with curl for HTTP requests
+curl --max-time 10 --connect-timeout 5 http://localhost:3000
+
+# Combined with output limiting
+gtimeout 30s npm run build 2>&1 | head -20
+```
+
+## 5. Error Handling Patterns
+
+### Standard Error Capture (zsh):
+```zsh
+# Capture and limit both stdout and stderr (zsh compatible)
+command 2>&1 | head -20
+
+# Show success/failure status (zsh)
+command && echo "SUCCESS" || echo "FAILED"
+
+# Store output for analysis
+command 2>&1 | head -20 > temp_output.txt
+
+# zsh specific: Use process substitution for complex pipes
+command 2>&1 | head -20 | tee >(cat > temp_output.txt)
+```
+
+### Conditional Execution (zsh):
+```zsh
+# Only proceed if previous command succeeded
+command1 && command2 || echo "Pipeline failed"
+
+# Check prerequisites before running (zsh friendly)
+[[ -f package.json ]] && npm install || echo "No package.json found"
+
+# zsh specific: Use more robust file testing
+[[ -r package.json ]] && npm install || echo "No readable package.json found"
+```
+
+## 6. Emergency Procedures
+
+### If Command Hangs:
+1. **Immediate action**: Suggest `Ctrl+C`
+2. **Alternative**: Provide non-blocking approach
+3. **Prevention**: Explain why it happened
+4. **Solution**: Give safer command alternative
+
+### Process Cleanup (macOS/zsh):
+```zsh
+# Find and kill hanging processes (macOS)
+ps aux | grep node
+pkill -f "node"
+
+# Kill processes by port (macOS specific)
+lsof -ti:3000 | xargs kill -9
+
+# Clean up background jobs (zsh)
+jobs -l
+kill %1  # Kill job 1
+# or kill all jobs
+kill ${${(v)jobstates##*:*:}%=*}
+
+# Force quit applications (macOS GUI apps)
+osascript -e 'quit app "Application Name"'
+```
+
+## 7. Command Verification Protocol
+
+### Before Running Any Command:
+- [ ] Does this command potentially hang?
+- [ ] Is output limited appropriately?
+- [ ] Are error conditions handled?
+- [ ] Is there a timeout if needed?
+- [ ] Can the command be safely interrupted?
+
+### High-Risk Command Checklist:
+- [ ] Server start commands → Add `&` or timeout
+- [ ] Build processes → Add output limits
+- [ ] Watch mode commands → Use alternatives
+- [ ] Interactive commands → Avoid or automate
+- [ ] Network requests → Add timeouts
+
+## 8. Specific Technology Patterns
+
+### Node.js/NPM (macOS specific):
+```zsh
+# Safe package installation
+npm install package-name 2>&1 | head -20
+
+# Safe script running (zsh background)
+npm run script-name 2>&1 | head -20 &!
+
+# Dependency checking
+npm list --depth=0 2>&1 | head -20
+
+# Check for outdated packages (useful on macOS)
+npm outdated 2>&1 | head -20
+```
+
+### Python/pip (macOS specific):
+```zsh
+# Safe package installation (check if using system python)
+pip3 install package 2>&1 | head -20
+
+# Use virtual environment (recommended on macOS)
+python3 -m venv venv && source venv/bin/activate
+pip install package 2>&1 | head -20
+
+# Safe script execution
+python3 script.py 2>&1 | head -20 || echo "Script completed"
+```
+
+### Homebrew Commands (macOS specific):
+```zsh
+# Safe package installation
+brew install package 2>&1 | head -20
+
+# Check what's installed
+brew list 2>&1 | head -20
+
+# Update safely with output limits
+brew update 2>&1 | head -20
+brew upgrade 2>&1 | head -30
+```
+
+### Database Commands (macOS):
+```zsh
+# Non-interactive database access (if installed via Homebrew)
+mysql -u user -ppassword -e "SHOW DATABASES;" 2>&1 | head -20
+
+# PostgreSQL (common on macOS)
+psql -U user -d database -c "\\l" 2>&1 | head -20
+
+# Safe migration commands
+python3 manage.py migrate 2>&1 | head -20
+```
+
+## 9. Performance Considerations
+
+### Resource Management (macOS):
+- Never run multiple resource-intensive commands simultaneously
+- Use background execution (`&!`) for long-running processes
+- Clean up processes when done
+- Monitor system resources with `top` or `htop` if needed
+- Be aware of macOS memory pressure and thermal throttling
+
+### Output Management (macOS/zsh):
+- Default to 20 lines of output
+- Use more lines (50) only when necessary
+- Redirect large outputs to files when needed
+- Clean up temporary files in `~/tmp` or `/tmp`
+- Use `ghead` for consistent behavior if GNU coreutils installed
+
+## Critical Reminders
+
+### Absolute Rules (macOS/zsh):
+- **NEVER** wait more than 10 seconds for any command
+- **ALWAYS** provide output limits for potentially verbose commands
+- **ALWAYS** handle error conditions
+- **ALWAYS** suggest `Ctrl+C` if something hangs
+- **NEVER** run interactive commands without alternatives
+- **USE** `&!` for background processes in zsh when possible
+- **PREFER** `pkill -f` over `killall` on macOS for safety
+
+### Emergency Mindset (macOS):
+- Focus on getting results quickly rather than perfect execution
+- Always have a backup plan for every command
+- Prioritize system stability over command completion
+- Be ready to kill processes and start over
+- Use Activity Monitor as GUI backup for process management
+- Remember that `Cmd+C` works in most macOS terminals for interruption
+
+Remember: Terminal safety on macOS prevents development environment crashes and maintains productivity. Every command should be designed to complete quickly and safely, with clear error handling and recovery procedures. zsh provides better background process management with `&!`, and macOS has specific tools like `lsof` and `pkill` that should be leveraged for safer process management.

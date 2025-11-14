@@ -1,0 +1,257 @@
+---
+description: Bug tracking and error management protocol
+globs: ["**/bug_tracking.md", "**/logs/**", "**/*.log"]
+alwaysApply: false
+---
+
+# Bug Tracking and Error Management Protocol - Cursor Rules
+
+## Bug Management Mandate
+**ALL** errors, issues, and bugs must be documented in `/docs/bug_tracking.md`. This rule applies to every error encountered, regardless of severity.
+
+## Pre-Fix Requirements (MANDATORY)
+
+### 1. Check Existing Issues First
+**BEFORE** attempting any bug fix or error resolution:
+- **ALWAYS** check `/docs/bug_tracking.md` for similar issues
+- **SEARCH** for related error messages, symptoms, or components
+- **REVIEW** previous solutions and their effectiveness
+- **IDENTIFY** if this is a regression bug (previously fixed issue returning)
+
+### 2. Regression Prevention
+When checking bug_tracking.md:
+- Look for resolved issues with similar symptoms
+- Check if proposed solution might reintroduce old bugs
+- Verify that previous fixes are still working
+- Ensure new fix doesn't conflict with existing solutions
+
+## Bug Documentation Standards
+
+### Required Information for All Bugs
+Every bug entry must include:
+
+#### Bug Header:
+```markdown
+## Bug #[NUMBER] - [Brief Description] 
+**Date**: [ISO Date]
+**Reporter**: [Who found it]
+**Status**: Open/In Progress/Resolved/Verified
+**Severity**: Critical/High/Medium/Low
+**Component**: [Affected area of application]
+```
+
+#### Bug Details:
+```markdown
+### Description
+[Clear description of the issue]
+
+### Steps to Reproduce
+1. [Step 1]
+2. [Step 2] 
+3. [Expected vs Actual result]
+
+### Error Messages
+```
+[Exact error messages, stack traces, console output]
+```
+
+### Environment
+- OS: [Operating system]
+- Browser: [If applicable]
+- Node Version: [If applicable]
+- Dependencies: [Relevant package versions]
+
+### Root Cause Analysis
+[Technical explanation of why the bug occurred]
+
+### Solution Implemented
+[Detailed description of the fix]
+
+### Files Modified
+- [List of files changed]
+- [Brief description of changes]
+
+### Testing Performed
+- [How the fix was validated]
+- [Test cases run]
+- [Edge cases verified]
+
+### Prevention Measures
+[How to prevent similar issues in the future]
+```
+
+### Bug Numbering System
+- **Sequential numbering**: Bug #1, Bug #2, Bug #3, etc.
+- **Latest bug gets highest number**
+- **New bugs added at the bottom** of the document
+- **Never renumber** existing bugs
+
+## Bug Status Management
+
+### Status Definitions:
+
+#### Open
+- Bug has been identified and documented
+- No solution implemented yet
+- Actively being investigated
+
+#### In Progress  
+- Solution is being developed
+- Work is actively happening on this bug
+- Developer is assigned and working
+
+#### Resolved
+- Technical fix has been implemented
+- Code changes are complete
+- Ready for testing
+
+#### Verified
+- **ONLY humans can mark bugs as verified**
+- Bug has been tested and confirmed fixed
+- No regression or side effects found
+- Safe to consider closed
+
+### Critical Rule: Human Verification Only
+- **NEVER** mark bugs as "Verified" automatically
+- **ONLY** humans can confirm bugs are truly resolved
+- **ALWAYS** leave status as "Resolved" until human testing
+- **DOCUMENT** that human verification is required
+
+## Error Handling Process
+
+### When Encountering Any Error:
+
+#### 1. Immediate Documentation
+```markdown
+## Bug #[NEXT_NUMBER] - [Error Summary]
+**Date**: [Current date]
+**Reporter**: Development Agent
+**Status**: Open
+**Severity**: [Assessment]
+**Component**: [Affected area]
+
+### Description
+[What happened, when, where]
+
+### Error Messages
+```
+[Full error output]
+```
+```
+
+#### 2. Research Phase
+- Check existing bugs for similar issues
+- Research error messages online if needed
+- Check official documentation
+- Identify potential root causes
+
+#### 3. Solution Development
+- Document investigation findings
+- Propose solution with rationale
+- Consider impact on existing functionality
+- Plan testing approach
+
+#### 4. Implementation and Testing
+- Implement fix following project standards
+- Update bug entry with solution details
+- Test thoroughly including edge cases
+- Update status to "Resolved"
+
+#### 5. Documentation Update
+- List all files modified
+- Explain technical details of the fix
+- Document prevention measures
+- Note any follow-up work needed
+
+## Special Bug Categories
+
+### Regression Bugs
+When a previously fixed issue returns:
+```markdown
+### Regression Information
+- Original Bug: #[NUMBER]
+- Original Fix Date: [DATE]  
+- Likely Cause: [What probably broke it]
+- Related Changes: [Recent changes that might have caused regression]
+```
+
+### Critical Bugs
+For system-breaking issues:
+- Mark severity as "Critical"
+- Document immediate workarounds if available
+- Prioritize resolution over other tasks
+- Include rollback procedures if applicable
+
+### Integration Bugs
+For issues between components:
+- Document all affected components
+- Include interaction diagrams if helpful
+- Test integration points thoroughly
+- Verify fix doesn't break other integrations
+
+## Bug Prevention Strategies
+
+### Code Review Focus:
+- Check bug_tracking.md during code reviews
+- Verify fixes don't reintroduce old issues
+- Look for patterns in bug history
+- Implement preventive measures
+
+### Testing Strategy:
+- Create test cases for resolved bugs
+- Include regression testing in development workflow
+- Test edge cases that commonly cause issues
+- Validate error handling thoroughly
+
+### Documentation Maintenance:
+- Keep bug_tracking.md organized and current
+- Archive very old, irrelevant bugs if needed
+- Update bug entries with new information
+- Cross-reference related bugs
+
+## Quality Standards
+
+### Bug Entry Quality:
+- **Complete information** - no missing details
+- **Clear reproduction steps** - others can reproduce
+- **Technical accuracy** - precise error messages and stack traces
+- **Solution clarity** - others can understand and maintain the fix
+
+### Resolution Quality:
+- **Root cause identified** - not just symptoms fixed
+- **Comprehensive testing** - edge cases covered
+- **Prevention measures** - documented to avoid recurrence
+- **Clean implementation** - follows project standards
+
+## Critical Bug Rules
+
+### Absolute Requirements:
+- **ALWAYS** check bug_tracking.md before fixing anything
+- **NEVER** fix bugs without documenting them first
+- **NEVER** mark bugs as verified without human testing
+- **ALWAYS** use sequential numbering for new bugs
+- **ALWAYS** document root cause analysis
+- **ALWAYS** include complete error information
+- **NEVER** assume a bug is truly fixed without thorough testing
+
+### Documentation Integrity:
+- New bugs always get the next sequential number
+- Latest bugs are always at the bottom of the file
+- Status changes are always documented with dates
+- Human verification is always required for "Verified" status
+
+## Emergency Procedures
+
+### For Critical System Issues:
+1. **Document immediately** even if solution is urgent
+2. **Include workarounds** for immediate relief  
+3. **Mark severity** appropriately
+4. **Follow up** with complete analysis after resolution
+
+### For Unclear Issues:
+1. **Document what is known** even if incomplete
+2. **Mark status** as "Open" for investigation
+3. **Update entry** as more information becomes available
+4. **Ask for help** if root cause isn't clear
+
+Remember: Comprehensive bug tracking prevents technical debt, reduces regression bugs, and creates institutional knowledge. Every bug is a learning opportunity that should be captured and shared through proper documentation.
